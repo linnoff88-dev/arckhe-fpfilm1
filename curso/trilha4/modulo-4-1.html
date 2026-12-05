@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 4.1 — Pensamento de Câmera | Freepik Film</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 4.1 — Pensamento de Câmera | Freepik Film</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -16,426 +39,7 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .dark body { background-color: #111827; }
-    .topic-explanation { display: none; }
-    .topic-explanation.active { display: block; }
-
-    html:not(.dark) body { background-color: #f8fafc; }
-    html:not(.dark) .bg-dark-900 { background-color: #ffffff; }
-    html:not(.dark) .bg-dark-800 { background-color: #f9fafb; }
-    html:not(.dark) .bg-dark-700 { background-color: #f3f4f6; }
-    html:not(.dark) .bg-dark-600 { background-color: #e5e7eb; }
-    html:not(.dark) .text-neutral-100 { color: #111827; }
-    html:not(.dark) .text-neutral-300 { color: #4b5563; }
-    html:not(.dark) .text-neutral-400 { color: #6b7280; }
-    html:not(.dark) .text-neutral-500 { color: #9ca3af; }
-    html:not(.dark) .border-dark-600 { border-color: #d1d5db; }
-    html:not(.dark) .border-dark-700 { border-color: #e5e7eb; }
-
-    html:not(.dark) .text-amber-400 { color: #6C67BD; }
-    html:not(.dark) .bg-amber-500\/20 { background-color: rgba(217, 119, 6, 0.12); }
-    html:not(.dark) .bg-amber-500\/10 { background-color: rgba(217, 119, 6, 0.08); }
-    html:not(.dark) .border-amber-500\/30 { border-color: rgba(217, 119, 6, 0.25); }
-    html:not(.dark) .hover\:bg-amber-500\/30:hover { background-color: rgba(217, 119, 6, 0.18); }
-
-    html:not(.dark) [class*="bg-gradient-to"] { background-image: none !important; }
-    html:not(.dark) .text-primary { color: #6C67BD; }
-    html:not(.dark) .bg-primary\/10 { background-color: rgba(161, 98, 7, 0.08); }
-    html:not(.dark) .border-primary\/40 { border-color: rgba(161, 98, 7, 0.25); }
-    html:not(.dark) .text-sky-400 { color: #697B93; }
-    html:not(.dark) .text-yellow-400 { color: #6C67BD; }
-    html:not(.dark) .hover\:text-sky-300:hover { color: #697B93; }
-    html:not(.dark) .hover\:text-yellow-300:hover { color: #6C67BD; }
-    html:not(.dark) .bg-dark-900\/95 { background-color: rgba(255, 255, 255, 0.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- NAVIGATION -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-14">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300">
-            <span class="text-2xl">🎬</span>
-            <span class="font-bold text-lg hidden sm:inline">Freepik Film</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex items-center space-x-1 sm:space-x-2">
-          <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors">
-            <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span>
-          </a>
-          <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors">
-            <span class="sm:hidden">T2</span><span class="hidden sm:inline">Recursos</span>
-          </a>
-          <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors">
-            <span class="sm:hidden">T3</span><span class="hidden sm:inline">Spaces</span>
-          </a>
-          <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10">
-            <span class="sm:hidden">T4</span><span class="hidden sm:inline">Câmera</span>
-          </a>
-          <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors">
-            <span class="sm:hidden">T5</span><span class="hidden sm:inline">Produçêo</span>
-          </a>
-          <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors">
-            <span class="sm:hidden">T6</span><span class="hidden sm:inline">Filme Final</span>
-          </a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- BREADCRUMB -->
-  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-    <div class="flex items-center space-x-2 text-sm text-neutral-400">
-      <a href="../../index.html" class="hover:text-amber-400">Início</a>
-      <span>/</span>
-      <a href="index.html" class="hover:text-amber-400">Trilha 4 — Câmera</a>
-      <span>/</span>
-      <span class="text-amber-400">Módulo 4.1</span>
-    </div>
-  </nav>
-
-  <!-- HEADER -->
-  <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.1</span>
-      <h1 class="text-3xl sm:text-4xl font-bold mb-4">🎬 Pensamento de Câmera</h1>
-      <p class="text-lg text-neutral-400 max-w-3xl">A câmera é o narrador silencioso de toda cena. Antes de qualquer movimento técnico, você precisa entender que cada decisêo de câmera é uma decisêo de direçêo emocional.</p>
-      <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl">
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-amber-400">6</div>
-          <div class="text-xs text-neutral-400">Tópicos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-amber-400">30</div>
-          <div class="text-xs text-neutral-400">Minutos</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-amber-400">Inter.</div>
-          <div class="text-xs text-neutral-400">Nível</div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600">
-          <div class="text-xl font-bold text-amber-400">Mind</div>
-          <div class="text-xs text-neutral-400">Tipo</div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- TÓPICO 1 -->
-    <section id="topico-1" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span>
-        <h2 class="text-2xl font-bold">🎬 Câmera é Narrativa, nêo Decoraçêo</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Quem começa a usar IA para vídeo trata a câmera como <strong class="text-amber-400">decoraçêo</strong> — adiciona um zoom porque "fica cARCKHÉtográfico", mete um pan porque "fica dinâmico". Mas câmera nêo decora cena. Câmera <strong class="text-amber-400">conta a cena</strong>. Cada movimento é uma frase do narrador.
-      </p>
-
-      <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center">
-          <span class="mr-2">🎯</span> Câmera como Narrador
-        </h3>
-        <p class="text-neutral-300 mb-4">A mesma cena — uma mulher entrando em um quarto vazio — vira filmes diferentes dependendo de como a câmera narra: dolly in lento sugere descoberta, handheld nervoso sugere medo, static frio sugere observaçêo clínica. Nêo mudamos o conteúdo; mudamos o narrador.</p>
-        <ul class="space-y-2 text-neutral-300">
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Decoraçêo:</strong> "vou colocar um movimento porque sem fica parado"</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Narrativa:</strong> "esse movimento existe porque diz X ao espectador"</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Teste:</strong> se você remove o movimento e a cena conta a mesma coisa, ele era decoraçêo</span></li>
-        </ul>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="rounded-xl overflow-hidden border border-dark-600">
-          <img src="../img/l2/photo_5089376971652795507_w.jpg" alt="Handheld camera" class="w-full object-cover h-52">
-          <p class="text-xs text-neutral-500 p-2 bg-dark-800">Cena com handheld camera — a instabilidade é narrativa, comunica imediatismo e presença</p>
-        </div>
-        <div class="rounded-xl overflow-hidden border border-dark-600">
-          <img src="../img/l2/photo_5089376971652795510_y.jpg" alt="Outro ângulo" class="w-full object-cover h-52">
-          <p class="text-xs text-neutral-500 p-2 bg-dark-800">A mesma cena, outro ângulo — outro narrador, outra emoçêo</p>
-        </div>
-      </div>
-
-      <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-primary mb-3 flex items-center">
-          <span class="mr-2">💡</span> Pergunta-chave
-        </h3>
-        <p class="text-neutral-300">Antes de escrever qualquer movimento de câmera no prompt, responda: <strong>"O que esse movimento diz que o resto da cena nêo consegue dizer?"</strong> Se você nêo souber responder, o movimento é decoraçêo.</p>
-      </div>
-    </section>
-
-    <!-- TÓPICO 2 -->
-    <section id="topico-2" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span>
-        <h2 class="text-2xl font-bold">🎭 Emoçêo pela Câmera</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Cada movimento carrega uma <strong class="text-amber-400">carga emocional</strong> previsível. Aprender esse mapa é como aprender a escala musical — depois que você domina, consegue compor frases inteiras só com câmera.
-      </p>
-
-      <div class="space-y-4 mb-6">
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
-            <span class="text-amber-400 font-bold">↘</span>
-          </div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Dolly In → Intimidade</h4>
-            <p class="text-sm text-neutral-300">Aproximar a câmera lentamente do personagem cria a sensaçêo de "entrar" no que ele sente. É o movimento das revelações emocionais.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
-            <span class="text-amber-400 font-bold">↗</span>
-          </div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Pull Out → Isolamento</h4>
-            <p class="text-sm text-neutral-300">Afastar a câmera transforma o personagem em ponto pequeno num mundo grande — solidêo, pequeneza, desolaçêo.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
-            <span class="text-amber-400 font-bold">⤺</span>
-          </div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Tilt Up → Grandiosidade ou Submissêo</h4>
-            <p class="text-sm text-neutral-300">Inclinar a câmera para cima torna o sujeito monumental. O personagem ganha autoridade. O espectador, por contraste, sente-se pequeno.</p>
-          </div>
-        </div>
-        <div class="flex items-start space-x-4">
-          <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center">
-            <span class="text-amber-400 font-bold">⤻</span>
-          </div>
-          <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600">
-            <h4 class="font-semibold text-white mb-2">Tilt Down → Vulnerabilidade ou Domínio</h4>
-            <p class="text-sm text-neutral-300">Olhar para baixo coloca o espectador em posiçêo de superioridade — pode ser proteçêo, pode ser julgamento, pode ser pena.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="rounded-xl overflow-hidden border border-dark-600 mb-6">
-        <img src="../img/l2/photo_5089376971652795512_w.jpg" alt="Resultado cARCKHÉtográfico" class="w-full object-cover h-64">
-        <p class="text-xs text-neutral-500 p-3 bg-dark-800">Resultado cARCKHÉtográfico construído escolhendo conscientemente o movimento conforme a emoçêo alvo</p>
-      </div>
-    </section>
-
-    <!-- TÓPICO 3 -->
-    <section id="topico-3" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span>
-        <h2 class="text-2xl font-bold">🎯 Foco do Espectador</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        A câmera é uma seta apontando: "olhe aqui, agora aqui, agora isso". Quando você nêo dirige o foco, o espectador escolhe sozinho — e provavelmente escolhe errado. <strong class="text-amber-400">Dirigir atençêo</strong> é a funçêo mais subestimada da câmera.
-      </p>
-
-      <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-amber-400 mb-4">👁️ Três técnicas de direçêo de atençêo</h3>
-        <div class="space-y-3">
-          <div class="flex items-start space-x-3">
-            <span class="w-7 h-7 rounded-full bg-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span>
-            <p class="text-neutral-300 text-sm"><strong class="text-amber-400">Profundidade de campo seletiva</strong> — sujeito em foco, fundo desfocado. O olho nêo tem para onde fugir.</p>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="w-7 h-7 rounded-full bg-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span>
-            <p class="text-neutral-300 text-sm"><strong class="text-amber-400">Movimento dirigido ao alvo</strong> — qualquer movimento que termina apontado para o sujeito puxa o olho para lá.</p>
-          </div>
-          <div class="flex items-start space-x-3">
-            <span class="w-7 h-7 rounded-full bg-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span>
-            <p class="text-neutral-300 text-sm"><strong class="text-amber-400">Enquadramento centralizado ou na regra dos terços</strong> — composiçêo é a moldura que diz "este aqui é o personagem".</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-        <div class="rounded-xl overflow-hidden border border-dark-600">
-          <img src="../img/l2/photo_5089376971652795513_y.jpg" alt="Foco direcionado" class="w-full object-cover h-48">
-          <p class="text-xs text-neutral-500 p-2 bg-dark-800">A câmera dirige o olhar pelo enquadramento e profundidade</p>
-        </div>
-        <div class="rounded-xl overflow-hidden border border-dark-600">
-          <img src="../img/l2/photo_5089376971652795514_y.jpg" alt="Foco no sujeito" class="w-full object-cover h-48">
-          <p class="text-xs text-neutral-500 p-2 bg-dark-800">Outro frame: o foco é decidido pela câmera, nêo pela sorte</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- TÓPICO 4 -->
-    <section id="topico-4" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span>
-        <h2 class="text-2xl font-bold">📏 Escala e Tensêo</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        A câmera tem três variáveis físicas que mudam tudo: <strong class="text-amber-400">altura</strong>, <strong class="text-amber-400">distância</strong> e <strong class="text-amber-400">aproximaçêo</strong>. Cada uma sozinha já cria drama. Combinadas, viram linguagem.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <div class="text-2xl mb-2">⬆️</div>
-          <h4 class="font-bold text-white mb-2">Altura</h4>
-          <p class="text-sm text-neutral-300">Câmera baixa = grandiosidade. Câmera alta = vulnerabilidade. Câmera ao nível do olho = empatia neutra.</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <div class="text-2xl mb-2">📐</div>
-          <h4 class="font-bold text-white mb-2">Distância</h4>
-          <p class="text-sm text-neutral-300">Wide = isolamento ou contexto. Medium = neutralidade. Close = intimidade. Extreme close = obsessêo.</p>
-        </div>
-        <div class="bg-dark-800 rounded-xl border border-dark-600 p-5">
-          <div class="text-2xl mb-2">▶️</div>
-          <h4 class="font-bold text-white mb-2">Aproximaçêo</h4>
-          <p class="text-sm text-neutral-300">Movimento em direçêo ao sujeito gera tensêo crescente. Quanto mais lento, maior a expectativa.</p>
-        </div>
-      </div>
-
-      <div class="rounded-xl overflow-hidden border border-dark-600 mb-6">
-        <img src="../img/l2/photo_5089376971652795516_y.jpg" alt="Cena dramática" class="w-full object-cover h-64">
-        <p class="text-xs text-neutral-500 p-3 bg-dark-800">Cena dramática construída pela combinaçêo consciente de altura + distância + aproximaçêo</p>
-      </div>
-    </section>
-
-    <!-- TÓPICO 5 -->
-    <section id="topico-5" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">5</span>
-        <h2 class="text-2xl font-bold">🎞️ Continuidade Visual</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Um filme nêo é um shot. É uma sequência de shots que conversam entre si. Movimentos isolados podem ser perfeitos individualmente e <strong class="text-amber-400">desastrosos juntos</strong>. Pensar continuidade desde o primeiro frame é o que separa filme de colagem.
-      </p>
-
-      <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6">
-        <h3 class="text-lg font-semibold text-amber-400 mb-4">🔗 Regras básicas de continuidade</h3>
-        <ul class="space-y-3 text-neutral-300 text-sm">
-          <li class="flex items-start space-x-2"><span class="text-amber-400">→</span><span><strong>Direçêo do movimento:</strong> se o personagem sai do frame pela direita, no shot seguinte ele entra pela esquerda</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400">→</span><span><strong>Continuidade de eyeline:</strong> para onde o personagem olha define o que aparece no próximo shot</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400">→</span><span><strong>Match cut:</strong> dois shots com composiçêo parecida criam corte invisível</span></li>
-          <li class="flex items-start space-x-2"><span class="text-amber-400">→</span><span><strong>Energia dos movimentos:</strong> shots lentos seguidos de shots rápidos criam contraste rítmico — planejado, é poderoso; acidental, é caótico</span></li>
-        </ul>
-      </div>
-
-      <div class="rounded-xl overflow-hidden border border-dark-600 mb-6">
-        <img src="../img/l3/photo_5089376971652795469_w.jpg" alt="Storyboard com múltiplos shots" class="w-full object-cover h-64">
-        <p class="text-xs text-neutral-500 p-3 bg-dark-800">Video Generator com múltiplos ângulos — pensar a sequência inteira evita planos que nêo conversam entre si</p>
-      </div>
-    </section>
-
-    <!-- TÓPICO 6 -->
-    <section id="topico-6" class="mb-16">
-      <div class="flex items-center space-x-4 mb-6">
-        <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span>
-        <h2 class="text-2xl font-bold">🧠 Pensar como Diretor</h2>
-      </div>
-
-      <p class="text-neutral-300 mb-6 leading-relaxed">
-        Toda esta trilha cabe numa única mudança de postura: parar de "<strong class="text-amber-400">gerar</strong>" e começar a "<strong class="text-amber-400">dirigir</strong>". É uma diferença mental, nêo técnica. Quem dirige pergunta antes de fazer.
-      </p>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6">
-          <h4 class="font-bold text-amber-400 mb-4">✓ Mente de Diretor</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-amber-400">✓</span><span>"O que essa cena precisa contar?"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-amber-400">✓</span><span>"Qual emoçêo o espectador deve sentir aqui?"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-amber-400">✓</span><span>"Que movimento de câmera amplifica essa emoçêo?"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-amber-400">✓</span><span>Só entêo abrir o Freepik e gerar</span></li>
-          </ul>
-        </div>
-        <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6">
-          <h4 class="font-bold text-red-400 mb-4">✗ Mente de Gerador</h4>
-          <ul class="space-y-3 text-neutral-300 text-sm">
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Vou ver o que sai"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Vou colocar zoom porque fica legal"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Depois eu junto os clipes"</span></li>
-            <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Resultado: 50 clipes lindos que nêo conversam</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="rounded-xl overflow-hidden border border-dark-600 mb-6">
-        <img src="../img/l2/photo_5089376971652795517_w.jpg" alt="Resultado final cARCKHÉtográfico" class="w-full object-cover h-64">
-        <p class="text-xs text-neutral-500 p-3 bg-dark-800">Resultado final: cARCKHÉ gerado com mente de diretor — cada elemento é uma decisêo consciente</p>
-      </div>
-    </section>
-
-    <!-- RESUMO -->
-    <section class="mb-12">
-      <div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8">
-        <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do Módulo 4.1</h2>
-        <div class="space-y-4 mb-8">
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Câmera é narrativa</strong><span class="text-neutral-400"> — todo movimento é uma frase do narrador</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Mapa emocional</strong><span class="text-neutral-400"> — cada movimento carrega uma emoçêo previsível</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Direçêo de atençêo</strong><span class="text-neutral-400"> — a câmera escolhe para onde o olho vai</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Escala = emoçêo</strong><span class="text-neutral-400"> — altura, distância e aproximaçêo criam drama</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Continuidade</strong><span class="text-neutral-400"> — shots conversam entre si, ou viram colagem</span></div></div>
-          <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Mente de diretor</strong><span class="text-neutral-400"> — pergunta antes de gerar</span></div></div>
-        </div>
-        <div class="bg-dark-800/50 rounded-lg p-4 mb-8">
-          <h3 class="font-semibold text-amber-400 mb-2">Próximo Módulo:</h3>
-          <p class="text-neutral-300">4.2 — Biblioteca de Movimentos: os 15 movimentos de câmera com prompts prontos</p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-4">
-          <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha 4</a>
-          <a href="modulo-4-2.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Próximo: Biblioteca de Movimentos →</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-dark-600 py-8 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm">
-      <p>Freepik Film — <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">ARCKHÉ AI</a> — 2026</p>
-    </div>
-  </footer>
-
-  <script>
-    const themeToggle = document.getElementById('theme-toggle');
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.dark body{background-color:#111827}.topic-explanation{display:none}.topic-explanation.active{display:block}html:not(.dark) body{background-color:#f8fafc}html:not(.dark) .bg-dark-900{background-color:#fff}html:not(.dark) .bg-dark-800{background-color:#f9fafb}html:not(.dark) .bg-dark-700{background-color:#f3f4f6}html:not(.dark) .bg-dark-600{background-color:#e5e7eb}html:not(.dark) .text-neutral-100{color:#111827}html:not(.dark) .text-neutral-300{color:#4b5563}html:not(.dark) .text-neutral-400{color:#6b7280}html:not(.dark) .text-neutral-500{color:#9ca3af}html:not(.dark) .border-dark-600{border-color:#d1d5db}html:not(.dark) .border-dark-700{border-color:#e5e7eb}html:not(.dark) .text-amber-400{color:#6c67bd}html:not(.dark) .bg-amber-500\/20{background-color:rgba(217,119,6,.12)}html:not(.dark) .bg-amber-500\/10{background-color:rgba(217,119,6,.08)}html:not(.dark) .border-amber-500\/30{border-color:rgba(217,119,6,.25)}html:not(.dark) .hover\:bg-amber-500\/30:hover{background-color:rgba(217,119,6,.18)}html:not(.dark) [class*=bg-gradient-to]{background-image:none!important}html:not(.dark) .text-primary{color:#6c67bd}html:not(.dark) .bg-primary\/10{background-color:rgba(161,98,7,.08)}html:not(.dark) .border-primary\/40{border-color:rgba(161,98,7,.25)}html:not(.dark) .text-sky-400{color:#697b93}html:not(.dark) .text-yellow-400{color:#6c67bd}html:not(.dark) .hover\:text-sky-300:hover{color:#697b93}html:not(.dark) .hover\:text-yellow-300:hover{color:#6c67bd}html:not(.dark) .bg-dark-900\/95{background-color:rgba(255,255,255,.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-14"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300"> <span class="text-2xl">🎬</span> <span class="font-bold text-lg hidden sm:inline">Freepik Film</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"> <span class="sm:hidden">T1</span><span class="hidden sm:inline">Fundamentos</span> </a> <a href="../trilha2/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"> <span class="sm:hidden">T2</span><span class="hidden sm:inline">Recursos</span> </a> <a href="../trilha3/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-colors"> <span class="sm:hidden">T3</span><span class="hidden sm:inline">Spaces</span> </a> <a href="index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-amber-400 bg-amber-500/10"> <span class="sm:hidden">T4</span><span class="hidden sm:inline">Câmera</span> </a> <a href="../trilha5/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-teal-400 hover:bg-teal-500/10 transition-colors"> <span class="sm:hidden">T5</span><span class="hidden sm:inline">Produção</span> </a> <a href="../trilha6/index.html" class="px-3 py-1.5 rounded-lg text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors"> <span class="sm:hidden">T6</span><span class="hidden sm:inline">Filme Final</span> </a> <button id="theme-toggle" class="p-2 rounded-lg bg-dark-700 hover:bg-dark-600 transition-colors ml-2"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-neutral-300" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg> </button> </div> </div> </div> </nav> <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <div class="flex items-center space-x-2 text-sm text-neutral-400"> <a href="../../index.html" class="hover:text-amber-400">Início</a> <span>/</span> <a href="index.html" class="hover:text-amber-400">Trilha 4 — Câmera</a> <span>/</span> <span class="text-amber-400">Módulo 4.1</span> </div> </nav> <header class="bg-gradient-to-br from-amber-900/30 via-dark-800 to-dark-800 py-12 border-b border-dark-600"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8"> <span class="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-semibold rounded-full mb-4">MÓDULO 4.1</span> <h1 class="text-3xl sm:text-4xl font-bold mb-4">🎬 Pensamento de Câmera</h1> <p class="text-lg text-neutral-400 max-w-3xl">A câmera é o narrador silencioso de toda cena. Antes de qualquer movimento técnico, você precisa entender que cada decisão de câmera é uma decisão de direção emocional.</p> <div class="grid grid-cols-4 gap-4 mt-8 max-w-2xl"> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-amber-400">6</div> <div class="text-xs text-neutral-400">Tópicos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-amber-400">30</div> <div class="text-xs text-neutral-400">Minutos</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-amber-400">Inter.</div> <div class="text-xs text-neutral-400">Nível</div> </div> <div class="bg-dark-800/50 rounded-lg p-3 border border-dark-600"> <div class="text-xl font-bold text-amber-400">Mind</div> <div class="text-xs text-neutral-400">Tipo</div> </div> </div> </div> </header> <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section id="topico-1" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">1</span> <h2 class="text-2xl font-bold">🎬 Câmera é Narrativa, não Decoração</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Quem começa a usar IA para vídeo trata a câmera como <strong class="text-amber-400">decoração</strong> — adiciona um zoom porque "fica cinematográfico", mete um pan porque "fica dinâmico". Mas câmera não decora cena. Câmera <strong class="text-amber-400">conta a cena</strong>. Cada movimento é uma frase do narrador. </p> <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-amber-400 mb-4 flex items-center"> <span class="mr-2">🎯</span> Câmera como Narrador </h3> <p class="text-neutral-300 mb-4">A mesma cena — uma mulher entrando em um quarto vazio — vira filmes diferentes dependendo de como a câmera narra: dolly in lento sugere descoberta, handheld nervoso sugere medo, static frio sugere observação clínica. Não mudamos o conteúdo; mudamos o narrador.</p> <ul class="space-y-2 text-neutral-300"> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Decoração:</strong> "vou colocar um movimento porque sem fica parado"</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Narrativa:</strong> "esse movimento existe porque diz X ao espectador"</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400 mt-1">•</span><span><strong>Teste:</strong> se você remove o movimento e a cena conta a mesma coisa, ele era decoração</span></li> </ul> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"> <div class="rounded-xl overflow-hidden border border-dark-600"> <img src="../img/l2/photo_5089376971652795507_w.jpg" alt="Handheld camera" class="w-full object-cover h-52"> <p class="text-xs text-neutral-500 p-2 bg-dark-800">Cena com handheld camera — a instabilidade é narrativa, comunica imediatismo e presença</p> </div> <div class="rounded-xl overflow-hidden border border-dark-600"> <img src="../img/l2/photo_5089376971652795510_y.jpg" alt="Outro ângulo" class="w-full object-cover h-52"> <p class="text-xs text-neutral-500 p-2 bg-dark-800">A mesma cena, outro ângulo — outro narrador, outra emoção</p> </div> </div> <div class="bg-primary/10 rounded-xl border border-primary/40 p-6 mb-6"> <h3 class="text-lg font-semibold text-primary mb-3 flex items-center"> <span class="mr-2">💡</span> Pergunta-chave </h3> <p class="text-neutral-300">Antes de escrever qualquer movimento de câmera no prompt, responda: <strong>"O que esse movimento diz que o resto da cena não consegue dizer?"</strong> Se você não souber responder, o movimento é decoração.</p> </div> </section> <section id="topico-2" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">2</span> <h2 class="text-2xl font-bold">🎭 Emoção pela Câmera</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Cada movimento carrega uma <strong class="text-amber-400">carga emocional</strong> previsível. Aprender esse mapa é como aprender a escala musical — depois que você domina, consegue compor frases inteiras só com câmera. </p> <div class="space-y-4 mb-6"> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center"> <span class="text-amber-400 font-bold">↘</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Dolly In → Intimidade</h4> <p class="text-sm text-neutral-300">Aproximar a câmera lentamente do personagem cria a sensação de "entrar" no que ele sente. É o movimento das revelações emocionais.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center"> <span class="text-amber-400 font-bold">↗</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Pull Out → Isolamento</h4> <p class="text-sm text-neutral-300">Afastar a câmera transforma o personagem em ponto pequeno num mundo grande — solidão, pequeneza, desolação.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center"> <span class="text-amber-400 font-bold">⤺</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Tilt Up → Grandiosidade ou Submissão</h4> <p class="text-sm text-neutral-300">Inclinar a câmera para cima torna o sujeito monumental. O personagem ganha autoridade. O espectador, por contraste, sente-se pequeno.</p> </div> </div> <div class="flex items-start space-x-4"> <div class="flex-shrink-0 w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center"> <span class="text-amber-400 font-bold">⤻</span> </div> <div class="flex-1 bg-dark-800 rounded-xl p-6 border border-dark-600"> <h4 class="font-semibold text-white mb-2">Tilt Down → Vulnerabilidade ou Domínio</h4> <p class="text-sm text-neutral-300">Olhar para baixo coloca o espectador em posição de superioridade — pode ser proteção, pode ser julgamento, pode ser pena.</p> </div> </div> </div> <div class="rounded-xl overflow-hidden border border-dark-600 mb-6"> <img src="../img/l2/photo_5089376971652795512_w.jpg" alt="Resultado cinematográfico" class="w-full object-cover h-64"> <p class="text-xs text-neutral-500 p-3 bg-dark-800">Resultado cinematográfico construído escolhendo conscientemente o movimento conforme a emoção alvo</p> </div> </section> <section id="topico-3" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">3</span> <h2 class="text-2xl font-bold">🎯 Foco do Espectador</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> A câmera é uma seta apontando: "olhe aqui, agora aqui, agora isso". Quando você não dirige o foco, o espectador escolhe sozinho — e provavelmente escolhe errado. <strong class="text-amber-400">Dirigir atenção</strong> é a função mais subestimada da câmera. </p> <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-amber-400 mb-4">👁️ Três técnicas de direção de atenção</h3> <div class="space-y-3"> <div class="flex items-start space-x-3"> <span class="w-7 h-7 rounded-full bg-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">1</span> <p class="text-neutral-300 text-sm"><strong class="text-amber-400">Profundidade de campo seletiva</strong> — sujeito em foco, fundo desfocado. O olho não tem para onde fugir.</p> </div> <div class="flex items-start space-x-3"> <span class="w-7 h-7 rounded-full bg-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">2</span> <p class="text-neutral-300 text-sm"><strong class="text-amber-400">Movimento dirigido ao alvo</strong> — qualquer movimento que termina apontado para o sujeito puxa o olho para lá.</p> </div> <div class="flex items-start space-x-3"> <span class="w-7 h-7 rounded-full bg-amber-500/30 text-amber-400 text-xs font-bold flex items-center justify-center flex-shrink-0">3</span> <p class="text-neutral-300 text-sm"><strong class="text-amber-400">Enquadramento centralizado ou na regra dos terços</strong> — composição é a moldura que diz "este aqui é o personagem".</p> </div> </div> </div> <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6"> <div class="rounded-xl overflow-hidden border border-dark-600"> <img src="../img/l2/photo_5089376971652795513_y.jpg" alt="Foco direcionado" class="w-full object-cover h-48"> <p class="text-xs text-neutral-500 p-2 bg-dark-800">A câmera dirige o olhar pelo enquadramento e profundidade</p> </div> <div class="rounded-xl overflow-hidden border border-dark-600"> <img src="../img/l2/photo_5089376971652795514_y.jpg" alt="Foco no sujeito" class="w-full object-cover h-48"> <p class="text-xs text-neutral-500 p-2 bg-dark-800">Outro frame: o foco é decidido pela câmera, não pela sorte</p> </div> </div> </section> <section id="topico-4" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">4</span> <h2 class="text-2xl font-bold">📏 Escala e Tensão</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> A câmera tem três variáveis físicas que mudam tudo: <strong class="text-amber-400">altura</strong>, <strong class="text-amber-400">distância</strong> e <strong class="text-amber-400">aproximação</strong>. Cada uma sozinha já cria drama. Combinadas, viram linguagem. </p> <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <div class="text-2xl mb-2">⬆️</div> <h4 class="font-bold text-white mb-2">Altura</h4> <p class="text-sm text-neutral-300">Câmera baixa = grandiosidade. Câmera alta = vulnerabilidade. Câmera ao nível do olho = empatia neutra.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <div class="text-2xl mb-2">📐</div> <h4 class="font-bold text-white mb-2">Distância</h4> <p class="text-sm text-neutral-300">Wide = isolamento ou contexto. Medium = neutralidade. Close = intimidade. Extreme close = obsessão.</p> </div> <div class="bg-dark-800 rounded-xl border border-dark-600 p-5"> <div class="text-2xl mb-2">▶️</div> <h4 class="font-bold text-white mb-2">Aproximação</h4> <p class="text-sm text-neutral-300">Movimento em direção ao sujeito gera tensão crescente. Quanto mais lento, maior a expectativa.</p> </div> </div> <div class="rounded-xl overflow-hidden border border-dark-600 mb-6"> <img src="../img/l2/photo_5089376971652795516_y.jpg" alt="Cena dramática" class="w-full object-cover h-64"> <p class="text-xs text-neutral-500 p-3 bg-dark-800">Cena dramática construída pela combinação consciente de altura + distância + aproximação</p> </div> </section> <section id="topico-5" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">5</span> <h2 class="text-2xl font-bold">🎞️ Continuidade Visual</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Um filme não é um shot. É uma sequência de shots que conversam entre si. Movimentos isolados podem ser perfeitos individualmente e <strong class="text-amber-400">desastrosos juntos</strong>. Pensar continuidade desde o primeiro frame é o que separa filme de colagem. </p> <div class="bg-gradient-to-br from-amber-900/30 to-dark-800 rounded-xl border border-amber-500/30 p-6 mb-6"> <h3 class="text-lg font-semibold text-amber-400 mb-4">🔗 Regras básicas de continuidade</h3> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-amber-400">→</span><span><strong>Direção do movimento:</strong> se o personagem sai do frame pela direita, no shot seguinte ele entra pela esquerda</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400">→</span><span><strong>Continuidade de eyeline:</strong> para onde o personagem olha define o que aparece no próximo shot</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400">→</span><span><strong>Match cut:</strong> dois shots com composição parecida criam corte invisível</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400">→</span><span><strong>Energia dos movimentos:</strong> shots lentos seguidos de shots rápidos criam contraste rítmico — planejado, é poderoso; acidental, é caótico</span></li> </ul> </div> <div class="rounded-xl overflow-hidden border border-dark-600 mb-6"> <img src="../img/l3/photo_5089376971652795469_w.jpg" alt="Storyboard com múltiplos shots" class="w-full object-cover h-64"> <p class="text-xs text-neutral-500 p-3 bg-dark-800">Video Generator com múltiplos ângulos — pensar a sequência inteira evita planos que não conversam entre si</p> </div> </section> <section id="topico-6" class="mb-16"> <div class="flex items-center space-x-4 mb-6"> <span class="flex items-center justify-center w-12 h-12 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xl">6</span> <h2 class="text-2xl font-bold">🧠 Pensar como Diretor</h2> </div> <p class="text-neutral-300 mb-6 leading-relaxed"> Toda esta trilha cabe numa única mudança de postura: parar de "<strong class="text-amber-400">gerar</strong>" e começar a "<strong class="text-amber-400">dirigir</strong>". É uma diferença mental, não técnica. Quem dirige pergunta antes de fazer. </p> <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6"> <div class="bg-amber-900/20 rounded-xl border border-amber-500/30 p-6"> <h4 class="font-bold text-amber-400 mb-4">✓ Mente de Diretor</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-amber-400">✓</span><span>"O que essa cena precisa contar?"</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400">✓</span><span>"Qual emoção o espectador deve sentir aqui?"</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400">✓</span><span>"Que movimento de câmera amplifica essa emoção?"</span></li> <li class="flex items-start space-x-2"><span class="text-amber-400">✓</span><span>Só então abrir o Freepik e gerar</span></li> </ul> </div> <div class="bg-red-900/20 rounded-xl border border-red-500/30 p-6"> <h4 class="font-bold text-red-400 mb-4">✗ Mente de Gerador</h4> <ul class="space-y-3 text-neutral-300 text-sm"> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Vou ver o que sai"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Vou colocar zoom porque fica legal"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>"Depois eu junto os clipes"</span></li> <li class="flex items-start space-x-2"><span class="text-red-400">✗</span><span>Resultado: 50 clipes lindos que não conversam</span></li> </ul> </div> </div> <div class="rounded-xl overflow-hidden border border-dark-600 mb-6"> <img src="../img/l2/photo_5089376971652795517_w.jpg" alt="Resultado final cinematográfico" class="w-full object-cover h-64"> <p class="text-xs text-neutral-500 p-3 bg-dark-800">Resultado final: cinema gerado com mente de diretor — cada elemento é uma decisão consciente</p> </div> </section> <section class="mb-12"> <div class="bg-gradient-to-br from-amber-900/40 via-dark-800 to-dark-800 rounded-xl border border-amber-500/30 p-8"> <h2 class="text-2xl font-bold mb-6 flex items-center"><span class="mr-3">✅</span> Resumo do Módulo 4.1</h2> <div class="space-y-4 mb-8"> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Câmera é narrativa</strong><span class="text-neutral-400"> — todo movimento é uma frase do narrador</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Mapa emocional</strong><span class="text-neutral-400"> — cada movimento carrega uma emoção previsível</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Direção de atenção</strong><span class="text-neutral-400"> — a câmera escolhe para onde o olho vai</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Escala = emoção</strong><span class="text-neutral-400"> — altura, distância e aproximação criam drama</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Continuidade</strong><span class="text-neutral-400"> — shots conversam entre si, ou viram colagem</span></div></div> <div class="flex items-start space-x-3"><span class="text-amber-400 mt-1">✓</span><div><strong class="text-white">Mente de diretor</strong><span class="text-neutral-400"> — pergunta antes de gerar</span></div></div> </div> <div class="bg-dark-800/50 rounded-lg p-4 mb-8"> <h3 class="font-semibold text-amber-400 mb-2">Próximo Módulo:</h3> <p class="text-neutral-300">4.2 — Biblioteca de Movimentos: os 15 movimentos de câmera com prompts prontos</p> </div> <div class="flex flex-col sm:flex-row gap-4"> <a href="index.html" class="flex-1 text-center px-6 py-3 bg-dark-700 text-neutral-300 rounded-lg font-semibold hover:bg-dark-600 transition-colors">← Voltar para Trilha 4</a> <a href="modulo-4-2.html" class="flex-1 text-center px-6 py-3 bg-amber-600 text-white rounded-lg font-semibold hover:bg-amber-500 transition-colors">Próximo: Biblioteca de Movimentos →</a> </div> </div> </section> </main> <footer class="border-t border-dark-600 py-8 mt-16"> <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-neutral-500 text-sm"> <p>Freepik Film — <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300">Arckhé</a> — 2026</p> </div> </footer> <script> const themeToggle = document.getElementById('theme-toggle');
     const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
     const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
     const html = document.documentElement;
@@ -450,7 +54,45 @@
       themeToggleLightIcon.classList.toggle('hidden');
       html.classList.toggle('dark');
       localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
