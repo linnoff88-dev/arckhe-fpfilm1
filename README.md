@@ -1,22 +1,22 @@
-[![arckhe-fpfilm1 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fpfilm1/)
-
 # arckhe-fpfilm1 — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-fpfilm1](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fpfilm1/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-fpfilm1/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-fpfilm1/](https://linnoff88-dev.github.io/arckhe-fpfilm1/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `curso/` | Conteúdo publicado |
+- `curso`
+- `index.html`
 
-## Navegação
+## Na mesma família (N2)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-fpfilm1/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-fpfilm1)
+Outros projetos do núcleo **N2** — Produção de vídeo — fábricas, motores e pipelines:
+
+- [magi2](https://linnoff88-dev.github.io/arckhe-magi2/guia/)
+- [microdramas-auto](https://linnoff88-dev.github.io/arckhe-microdramas-auto/guia/)
+- [formacao-cinema-ia-fabrica-v72](https://linnoff88-dev.github.io/arckhe-formacao-cinema-ia-fabrica-v72/guia/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-fpfilm1](https://github.com/linnoff88-dev/arckhe-fpfilm1)
+ARCKHÉ AI · [arckhe-fpfilm1](https://github.com/linnoff88-dev/arckhe-fpfilm1)
